@@ -5,20 +5,20 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
 
-class TreeNode{
+class TreeNodess {
     int val;
-    TreeNode left;
-    TreeNode right;
+    TreeNodess left;
+    TreeNodess right;
 
-    TreeNode(){
+    TreeNodess(){
 
     }
 
-    TreeNode (int val){
+    TreeNodess(int val){
         this.val =val;
     }
 
-    TreeNode(int val, TreeNode left, TreeNode right){
+    TreeNodess(int val, TreeNodess left, TreeNodess right){
         this.val = val;
         this.left = left;
         this.right=right;
@@ -26,13 +26,13 @@ class TreeNode{
 }
 
  class Solution {
-    public List<List<Integer>> levelOrder(TreeNode root){
+    public List<List<Integer>> levelOrder(TreeNodess root){
         List<List<Integer>> result = new ArrayList<>();
 
         if (root == null){
             return result;
         }
-        Queue<TreeNode> queue = new LinkedList<>();
+        Queue<TreeNodess> queue = new LinkedList<>();
         queue.offer(root);
 
         while (!queue.isEmpty()){
@@ -40,7 +40,7 @@ class TreeNode{
             List<Integer> currentLevel = new ArrayList<>();
 
             for (int i=0; i<levelSize; i++){
-                TreeNode currentNode =queue.poll();
+                TreeNodess currentNode =queue.poll();
                 currentLevel.add(currentNode.val);
 
 
@@ -59,11 +59,11 @@ class TreeNode{
 
 public class BFS {
     public static void main(String[] args) {
-        TreeNode node15 = new TreeNode(15);
-        TreeNode node7 = new TreeNode(7);
-        TreeNode node20 = new TreeNode(20, node15, node7); // 20 connects to 15 and 7
-        TreeNode node9 = new TreeNode(9);
-        TreeNode root = new TreeNode(3, node9, node20);// Root 3 connects to 9 and 20
+        TreeNodess node15 = new TreeNodess(15);
+        TreeNodess node7 = new TreeNodess(7);
+        TreeNodess node20 = new TreeNodess(20, node15, node7); // 20 connects to 15 and 7
+        TreeNodess node9 = new TreeNodess(9);
+        TreeNodess root = new TreeNodess(3, node9, node20);// Root 3 connects to 9 and 20
         // --- Step 2: Run the Algorithm ---
         Solution solution = new Solution();
         List<List<Integer>> output = solution.levelOrder(root);
